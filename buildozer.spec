@@ -15,9 +15,9 @@ android.minapi = 24
 android.ndk = 28c
 # CI preinstalls platform-tools, API 33, and stable build-tools 35.0.0.
 android.skip_update = True
-# Pin Python 3.11 and SDL2 recipes that support NDK r28.
+# Pin python-for-android recipes compatible with NDK r28.
 p4a.branch = develop
-p4a.commit = 2ebea90d9d7e965ef0754466abd185a41ab298aa
+p4a.commit = e1bd24977c6b2fa5011173d1be596cab9153bfd9
 android.archs = arm64-v8a
 android.allow_backup = True
 android.enable_bundle = False
