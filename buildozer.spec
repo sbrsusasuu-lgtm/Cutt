@@ -5,7 +5,7 @@ package.domain = org.giftclaim
 source.dir = .
 source.include_exts = py,png,jpg,kv,json
 version = 1.0.0
-requirements = python3,kivy==2.3.1,requests,urllib3,certifi,idna,charset-normalizer==3.4.2,plyer
+requirements = python3,kivy==2.3.1,requests,urllib3,certifi,idna,charset-normalizer,plyer
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET
