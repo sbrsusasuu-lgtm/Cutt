@@ -1,1 +1,32 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
 
+jobs:
+  build:
+    runs-on: ubuntu-22.00
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: |
+          pip install pillow
+          python make_icon.py
+
+      - name: Build APK
+        uses: action-buildozer/buildozer-action@v1
+        with:
+          buildozer_version: stable
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GiftClaim-APK
+          path: bin/*.apk
