@@ -12,6 +12,11 @@ android.permissions = INTERNET
 android.api = 33
 android.minapi = 24
 android.ndk = 25b
+# CI preinstalls platform-tools, API 33, and stable build-tools 35.0.0.
+android.skip_update = True
+# Keep Python 3.11.5 for compatibility with Kivy 2.3.0.
+p4a.branch = v2024.01.21
+p4a.commit = 957a3e5f8c270f7aa648ba185e5a68c1077a798d
 android.archs = arm64-v8a
 android.allow_backup = True
 android.enable_bundle = False
