@@ -17,7 +17,7 @@ android.ndk = 28c
 android.skip_update = True
 # Pin python-for-android recipes compatible with NDK r28.
 p4a.branch = develop
-p4a.commit = e1bd24977c6b2fa5011173d1be596cab9153bfd9
+p4a.commit = 869c74bbab79ae4f93955862b641d5169a93f92a
 android.archs = arm64-v8a
 android.allow_backup = True
 android.enable_bundle = False
