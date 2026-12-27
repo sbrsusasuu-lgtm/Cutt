@@ -11,7 +11,8 @@ fullscreen = 0
 android.permissions = INTERNET
 android.api = 33
 android.minapi = 24
-android.ndk = 25b
+# NDK r28 enables 16 KB ELF segment alignment by default.
+android.ndk = 28c
 # CI preinstalls platform-tools, API 33, and stable build-tools 35.0.0.
 android.skip_update = True
 # Keep Python 3.11.5 for compatibility with Kivy 2.3.0.
