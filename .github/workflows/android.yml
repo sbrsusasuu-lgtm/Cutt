@@ -21,7 +21,7 @@ jobs:
           python make_icon.py
 
       - name: Build APK
-        uses: action-buildozer/buildozer-action@v1
+        uses: ArtemSBulgakov/buildozer-action@v1
         with:
           buildozer_version: stable
 
