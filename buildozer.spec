@@ -12,6 +12,8 @@ android.permissions = INTERNET
 android.api = 33
 android.minapi = 24
 android.ndk = 25b
+# CI preinstalls platform-tools, API 33, and stable build-tools 35.0.0.
+android.skip_update = True
 android.archs = arm64-v8a
 android.allow_backup = True
 android.enable_bundle = False

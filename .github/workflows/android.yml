@@ -15,6 +15,18 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: '12266719'
+          packages: 'platform-tools platforms;android-33 build-tools;35.0.0'
+
+      - name: Prepare Android SDK for Buildozer
+        run: |
+          mkdir -p "$ANDROID_HOME/tools"
+          ln -sfn ../cmdline-tools/16.0/bin "$ANDROID_HOME/tools/bin"
+          ln -sfn ../cmdline-tools/16.0/lib "$ANDROID_HOME/tools/lib"
+
       - name: Install deps
         run: |
           pip install pillow
@@ -24,6 +36,7 @@ jobs:
         run: |
           docker run --rm \
             --volume "$PWD:/home/user/hostcwd" \
+            --volume "$ANDROID_HOME:/home/user/.buildozer/android/platform/android-sdk" \
             ghcr.io/kivy/buildozer:latest@sha256:92860ae3822fd533b90ab11f7c2272859980d34b791b1454a09a90e9849a5c7a \
             android debug
 
