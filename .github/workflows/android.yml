@@ -21,9 +21,11 @@ jobs:
           python make_icon.py
 
       - name: Build APK
-        uses: ArtemSBulgakov/buildozer-action@v1
-        with:
-          buildozer_version: stable
+        run: |
+          docker run --rm \
+            --volume "$PWD:/home/user/hostcwd" \
+            ghcr.io/kivy/buildozer:latest@sha256:92860ae3822fd533b90ab11f7c2272859980d34b791b1454a09a90e9849a5c7a \
+            android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
