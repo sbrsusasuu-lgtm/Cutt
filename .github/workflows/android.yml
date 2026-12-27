@@ -43,6 +43,7 @@ jobs:
           docker run --rm \
             --volume "$PWD:/home/user/hostcwd" \
             --volume "$ANDROID_HOME:/home/user/.buildozer/android/platform/android-sdk" \
+            --env VERSION_charset-normalizer=3.4.2 \
             ghcr.io/kivy/buildozer:latest@sha256:92860ae3822fd533b90ab11f7c2272859980d34b791b1454a09a90e9849a5c7a \
             android debug
 
